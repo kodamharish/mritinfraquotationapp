@@ -1,7 +1,7 @@
 /* Configure these routes to match your actual Django URLconf and serializers. */
 window.MR_CONFIG = {
   // API_BASE_URL: "http://127.0.0.1:8000",
-  API_BASE_URL: "https://mritinfratechnologies.pythonanywhere.com/",
+  API_BASE_URL: "https://mritinfratechnologies.pythonanywhere.com",
   AUTH_MODE: "none", // local development backend has no authentication; secure it before deployment
   ENDPOINTS: {
     dashboard: "/api/dashboard/",
