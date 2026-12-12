@@ -1,0 +1,200 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a56">
+  <title>MR. IT INFRA TECHNOLOGIES | Quotation Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link rel="stylesheet" href="{% static 'css/quotation.css' %}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img class="brand-logo-image" src="{% static 'assets/mr-it-infra-logo.png' %}" alt="MR. IT INFRA TECHNOLOGIES logo">
+        
+        <button class="icon-button sidebar-close" id="sidebarClose" aria-label="Close menu">×</button>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-item" data-page="materials"><span class="nav-icon">▤</span>Materials <span class="nav-count" id="materialsNavCount">—</span></button>
+        <button class="nav-item" data-page="customers"><span class="nav-icon">♙</span>Customers</button>
+        <button class="nav-item" data-page="quotation"><span class="nav-icon">＋</span>Create quotation</button>
+        <button class="nav-item" data-page="history"><span class="nav-icon">◷</span>Quotation history</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span>Reports</button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="support-card">
+          <div class="support-icon">✦</div>
+          <strong>Need a hand?</strong>
+          <p>Contact your system administrator for help with setup and access.</p>
+          <a href="mailto:mritinfratechnologies@gmail.com">Get support <span>↗</span></a>
+        </div>
+        <div class="user-profile">
+          <div class="avatar">MR</div>
+          <div class="user-meta"><strong id="userName">Workspace user</strong><span>Quotation team</span></div>
+          <button class="icon-button" id="logoutBtn" title="Logout" aria-label="Logout">⇥</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong id="pageCrumb">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="connection-pill" id="connectionStatus"><i></i> Connecting to Django</span>
+          <button class="icon-button" id="refreshBtn" title="Refresh data" aria-label="Refresh data">↻</button>
+          <div class="top-avatar">MR</div>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-section active" id="page-dashboard">
+          <div class="page-heading">
+            <div><p class="eyebrow">OVERVIEW</p><h1>Good to see you.</h1><p class="page-subtitle">Here’s what’s happening with your quotations today.</p></div>
+            <div class="heading-actions"><button class="btn btn-secondary" data-action="refresh">↻ Refresh</button><button class="btn btn-primary" data-page="quotation">＋ Create quotation</button></div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">Active materials</span><span class="stat-icon blue">▤</span></div><div class="stat-value" id="statMaterials">—</div><div class="stat-foot">In your material catalogue</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">Customers</span><span class="stat-icon violet">♙</span></div><div class="stat-value" id="statCustomers">—</div><div class="stat-foot">Registered customer records</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">Quotations</span><span class="stat-icon teal">▧</span></div><div class="stat-value" id="statQuotations">—</div><div class="stat-foot">All recorded quotations</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">Quoted value</span><span class="stat-icon amber">₹</span></div><div class="stat-value" id="statValue">—</div><div class="stat-foot">Total value quoted, not revenue</div></article>
+          </div>
+          <div class="content-grid dashboard-grid">
+            <article class="panel panel-large">
+              <div class="panel-header"><div><h2>Recent quotations</h2><p>Your latest customer proposals</p></div><button class="text-button" data-page="history">View all <span>→</span></button></div>
+              <div class="table-wrap"><table><thead><tr><th>Quotation</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="recentQuotationRows"><tr><td colspan="6" class="empty-cell">Connect your Django API to load recent quotations.</td></tr></tbody></table></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header"><div><h2>Quick actions</h2><p>Common tasks, one click away</p></div></div>
+              <div class="quick-actions">
+                <button class="quick-action" data-page="quotation"><span class="quick-icon blue">＋</span><span><strong>New quotation</strong><small>Prepare a customer proposal</small></span><b>→</b></button>
+                <button class="quick-action" data-page="materials"><span class="quick-icon teal">▤</span><span><strong>Add material</strong><small>Update your product catalogue</small></span><b>→</b></button>
+                <button class="quick-action" data-page="customers"><span class="quick-icon violet">♙</span><span><strong>Add customer</strong><small>Save customer information</small></span><b>→</b></button>
+              </div>
+              <div class="insight-box"><span class="insight-spark">✦</span><div><strong>Keep prices up to date</strong><p>Each material can have its own cost price, margin and GST rate.</p></div></div>
+            </article>
+          </div>
+          <article class="panel mt-24">
+            <div class="panel-header"><div><h2>Recently updated materials</h2><p>Latest changes from your Django material catalogue</p></div><button class="text-button" data-page="materials">Open materials <span>→</span></button></div>
+            <div class="table-wrap"><table><thead><tr><th>Material</th><th>SKU</th><th>Category</th><th>Cost price</th><th>Margin</th><th>Selling price</th></tr></thead><tbody id="recentMaterialRows"><tr><td colspan="6" class="empty-cell">No material data loaded yet.</td></tr></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="page-section" id="page-materials">
+          <div class="page-heading"><div><p class="eyebrow">CATALOGUE</p><h1>Materials</h1><p class="page-subtitle">Manage product costs, individual margins and selling prices.</p></div><button class="btn btn-primary" id="addMaterialBtn">＋ Add material</button></div>
+          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="materialSearch" type="search" placeholder="Search name, SKU, brand…"></div><select id="materialCategoryFilter" aria-label="Filter category"><option value="">All categories</option></select><select id="materialStatusFilter" aria-label="Filter status"><option value="">All statuses</option><option value="true">Active</option><option value="false">Inactive</option></select><button class="btn btn-secondary" id="materialRefresh">↻ Refresh</button></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Material / SKU</th><th>Category</th><th>Brand</th><th>Cost price</th><th>Margin</th><th>Selling price</th><th>GST</th><th>Status</th><th>Actions</th></tr></thead><tbody id="materialRows"><tr><td colspan="9" class="empty-cell">Loading materials…</td></tr></tbody></table></div><div class="table-footer"><span id="materialCount">0 materials</span><div class="pagination"><button class="btn btn-small btn-secondary" id="materialPrev">Previous</button><span id="materialPage">Page 1</span><button class="btn btn-small btn-secondary" id="materialNext">Next</button></div></div></div>
+        </section>
+
+        <section class="page-section" id="page-customers">
+          <div class="page-heading"><div><p class="eyebrow">RELATIONSHIPS</p><h1>Customers</h1><p class="page-subtitle">Keep billing details and customer quotation history in one place.</p></div><button class="btn btn-primary" id="addCustomerBtn">＋ Add customer</button></div>
+          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="customerSearch" type="search" placeholder="Search customer, mobile, email…"></div><button class="btn btn-secondary" id="customerRefresh">↻ Refresh</button></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Mobile</th><th>Email</th><th>GSTIN</th><th>Billing address</th><th>Actions</th></tr></thead><tbody id="customerRows"><tr><td colspan="6" class="empty-cell">Loading customers…</td></tr></tbody></table></div><div class="table-footer"><span id="customerCount">0 customers</span></div></div>
+        </section>
+
+        <section class="page-section" id="page-quotation">
+          <div class="page-heading"><div><p class="eyebrow">SALES WORKSPACE</p><h1>Create quotation</h1><p class="page-subtitle">Build a clear, accurate proposal using your current material prices.</p></div><div class="heading-actions"><button class="btn btn-secondary" id="quotationCancel">Cancel</button><button class="btn btn-primary" id="saveQuotationTop">Save quotation <span>→</span></button></div></div>
+          <form id="quotationForm" novalidate>
+            <div class="quotation-layout">
+              <div class="quotation-main">
+                <article class="panel form-panel">
+                  <div class="section-title"><span class="step-number">01</span><div><h2>Customer information</h2><p>Choose the customer for this quotation.</p></div></div>
+                  <div class="form-grid two-col">
+                    <div class="field"><label for="quoteCustomer">Customer <span class="required">*</span></label><div class="field-inline"><select id="quoteCustomer" required><option value="">Select customer…</option></select><button class="btn btn-small btn-secondary" type="button" id="quickAddCustomer" title="Add customer">＋</button></div><small class="field-error" data-error-for="quoteCustomer"></small></div>
+                    <div class="field"><label for="quoteNumber">Quotation number</label><input id="quoteNumber" placeholder="Assigned by server" readonly><small class="field-help">Final number is confirmed by Django.</small></div>
+                    <div class="field"><label for="quoteDate">Quotation date <span class="required">*</span></label><input id="quoteDate" type="date" required></div>
+                    <div class="field"><label for="validUntil">Valid until</label><input id="validUntil" type="date"></div>
+                  </div>
+                  <div class="customer-summary hidden" id="selectedCustomerSummary"><div class="customer-summary-avatar">♙</div><div><strong id="summaryCustomerName">—</strong><p id="summaryCustomerInfo">—</p></div><span class="summary-tag">Selected customer</span></div>
+                </article>
+
+                <article class="panel form-panel">
+                  <div class="section-title"><span class="step-number">02</span><div><h2>Quotation items</h2><p>Select materials from your live catalogue. Prices are calculated automatically.</p></div><button type="button" class="btn btn-secondary btn-small" id="addQuoteLine">＋ Add material</button></div>
+                  <div class="table-wrap quotation-table-wrap"><table class="quotation-table"><thead><tr><th>Product</th><th>CP (₹)</th><th>Margin %</th><th>Price / SP (₹)</th><th>Qty</th><th>Total Price (₹)</th><th></th></tr></thead><tbody id="quotationLines"><tr><td colspan="7" class="empty-cell">Add a material to begin this quotation.</td></tr></tbody></table></div>
+                  <div class="line-note"><span class="note-dot">i</span> CP and margin are read from the material record. The Django backend must recalculate and validate all saved values.</div>
+                </article>
+
+                <article class="panel form-panel">
+                  <div class="section-title"><span class="step-number">03</span><div><h2>Terms & notes</h2><p>Set expectations for warranty, service and delivery.</p></div></div>
+                  <div class="form-grid two-col">
+                    <div class="field"><label for="warranty">Warranty</label><input id="warranty" value="1 year warranty"></div>
+                    <div class="field"><label for="freeService">Free service</label><input id="freeService" value="3 months free service"></div>
+                    <div class="field full-width"><label for="paymentTerms">Payment terms</label><textarea id="paymentTerms" rows="2" placeholder="e.g. 50% advance, balance on completion"></textarea></div>
+                    <div class="field full-width"><label for="installationNotes">Delivery / installation notes</label><textarea id="installationNotes" rows="2" placeholder="Add delivery schedule or installation details…"></textarea></div>
+                  </div>
+                </article>
+              </div>
+              <aside class="quotation-aside">
+                <article class="panel summary-panel"><div class="summary-header"><div><p class="eyebrow">QUOTE SUMMARY</p><h2>Price breakdown</h2></div><span class="summary-icon">₹</span></div>
+                  <div class="summary-line"><span>Subtotal</span><strong id="quoteSubtotal">₹0.00</strong></div>
+                  <div class="summary-line discount-line"><label for="quoteDiscount">Discount (₹)</label><input id="quoteDiscount" type="number" min="0" step="0.01" value="0"></div>
+                  <div class="summary-line"><span>Taxable after discount</span><strong id="quoteTaxable">₹0.00</strong></div>
+                  <div class="summary-line discount-line"><label for="quoteGstRate">GST on final amount (%)</label><input id="quoteGstRate" type="number" min="0" max="100" step="0.01" value="18"></div><div class="summary-line"><span>GST amount</span><strong id="quoteGst">₹0.00</strong></div>
+                  <div class="summary-total"><span>Grand total</span><strong id="quoteGrandTotal">₹0.00</strong></div>
+                  <p class="summary-disclaimer">Estimate only until the backend confirms the saved quotation.</p>
+                  <button type="submit" class="btn btn-primary btn-full" id="saveQuotationBtn">Save quotation <span>→</span></button>
+                  <button type="button" class="btn btn-secondary btn-full" id="previewQuotationBtn">Preview quotation</button>
+                  <button type="button" class="btn btn-quiet btn-full" id="clearQuotationBtn">Clear form</button>
+                </article>
+                <div class="secure-note"><span>✓</span><p><strong>Price integrity</strong><br>Saved quotations should preserve line-item price snapshots, even if material prices change later.</p></div>
+              </aside>
+            </div>
+          </form>
+        </section>
+
+        <section class="page-section" id="page-history">
+          <div class="page-heading"><div><p class="eyebrow">RECORDS</p><h1>Quotation history</h1><p class="page-subtitle">Find, review and download previously saved quotations.</p></div><button class="btn btn-primary" data-page="quotation">＋ Create quotation</button></div>
+          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="quoteSearch" type="search" placeholder="Search quotation number or customer…"></div><input id="quoteFromDate" type="date" aria-label="From date"><input id="quoteToDate" type="date" aria-label="To date"><select id="quoteStatusFilter" aria-label="Filter status"><option value="">All statuses</option><option>Draft</option><option>Sent</option><option>Accepted</option><option>Rejected</option></select><button class="btn btn-secondary" id="historyRefresh">↻ Refresh</button></div>
+          <div class="panel"><div class="table-wrap"><table><thead><tr><th>Quotation #</th><th>Customer</th><th>Date</th><th>Valid until</th><th>Subtotal</th><th>GST</th><th>Grand total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="historyRows"><tr><td colspan="9" class="empty-cell">Loading quotation history…</td></tr></tbody></table></div><div class="table-footer"><span id="historyCount">0 quotations</span></div></div>
+        </section>
+
+        <section class="page-section" id="page-reports">
+          <div class="page-heading"><div><p class="eyebrow">INSIGHTS</p><h1>Reports</h1><p class="page-subtitle">Review quotation activity and material pricing from backend records.</p></div><button class="btn btn-secondary" id="reportRefresh">↻ Refresh reports</button></div>
+          <div class="report-filter panel"><div class="field"><label for="reportFrom">From date</label><input id="reportFrom" type="date"></div><div class="field"><label for="reportTo">To date</label><input id="reportTo" type="date"></div><button class="btn btn-primary" id="applyReportFilters">Apply filters</button></div>
+          <div class="stats-grid report-stats"><article class="stat-card"><div class="stat-top"><span class="stat-label">Quotations in range</span><span class="stat-icon blue">▧</span></div><div class="stat-value" id="reportQuoteCount">—</div><div class="stat-foot">Based on returned records</div></article><article class="stat-card"><div class="stat-top"><span class="stat-label">Total quoted value</span><span class="stat-icon amber">₹</span></div><div class="stat-value" id="reportQuoteValue">—</div><div class="stat-foot">Not equivalent to earned revenue</div></article><article class="stat-card"><div class="stat-top"><span class="stat-label">Accepted</span><span class="stat-icon teal">✓</span></div><div class="stat-value" id="reportAccepted">—</div><div class="stat-foot">Only if status is provided</div></article><article class="stat-card"><div class="stat-top"><span class="stat-label">Rejected</span><span class="stat-icon violet">×</span></div><div class="stat-value" id="reportRejected">—</div><div class="stat-foot">Only if status is provided</div></article></div>
+          <article class="panel"><div class="panel-header"><div><h2>Quotation activity</h2><p>Records returned by your Django backend</p></div></div><div class="table-wrap"><table><thead><tr><th>Quotation</th><th>Customer</th><th>Date</th><th>Status</th><th>Grand total</th></tr></thead><tbody id="reportRows"><tr><td colspan="5" class="empty-cell">Connect the API to generate reports.</td></tr></tbody></table></div></article>
+        </section>
+
+        <section class="page-section" id="page-settings">
+          <div class="page-heading"><div><p class="eyebrow">CONFIGURATION</p><h1>Settings</h1><p class="page-subtitle">Configure the frontend connection and review company details.</p></div></div>
+          <div class="settings-grid">
+            <article class="panel settings-panel"><div class="panel-header"><div><h2>Django API connection</h2><p>Set the base URL for your backend.</p></div><span class="settings-icon">⌘</span></div><form id="apiSettingsForm"><div class="field"><label for="apiBaseUrl">API base URL</label><input id="apiBaseUrl" type="url" placeholder="http://127.0.0.1:8000"><small class="field-help">Example: http://127.0.0.1:8000. The URL is saved for this browser session only.</small></div><div class="field"><label for="authMode">Authentication mode</label><select id="authMode"><option value="session">Django session + CSRF</option><option value="jwt">JWT Bearer token</option><option value="none">No authentication (development only)</option></select></div><div class="field" id="jwtTokenField"><label for="jwtToken">Access token</label><input id="jwtToken" type="password" autocomplete="off" placeholder="Paste access token for this session"><small class="field-help">Kept in memory only; never hardcode tokens in source files.</small></div><button class="btn btn-primary" type="submit">Save connection settings</button></form><div class="api-status-box" id="apiSettingsStatus">API endpoints are configurable in <code>js/config.js</code>.</div></article>
+            <article class="panel settings-panel"><div class="panel-header"><div><h2>Company profile</h2><p>Shown across the quotation interface.</p></div><span class="settings-icon">⌂</span></div><div class="company-profile"><img class="brand-logo-image settings-logo-image" src="{% static 'assets/mr-it-infra-logo.png' %}" alt="MR. IT INFRA TECHNOLOGIES logo"><div><h3>MR. IT INFRA TECHNOLOGIES</h3><p>SMART SOLUTIONS FOR A BETTER TOMORROW</p></div></div><div class="detail-list"><div><span>Phone</span><strong>8106682503</strong></div><div><span>Email</span><strong>mritinfratechnologies@gmail.com</strong></div><div><span>Address</span><strong>H.No: 5-11, 24th Ward, Rajanna Sircilla, Telangana - 505301</strong></div></div><p class="settings-footnote">The MR mark is a replaceable logo placeholder. Add the official logo asset without stretching or recolouring it.</p></article>
+          </div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>© <span id="currentYear"></span> MR. IT INFRA TECHNOLOGIES</span><span>SMART SOLUTIONS FOR A BETTER TOMORROW</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow" id="modalEyebrow">DETAILS</p><h2 id="modalTitle">Add record</h2></div><button class="icon-button" id="modalClose" aria-label="Close dialog">×</button></div>
+      <form id="recordForm" novalidate><div id="modalBody" class="modal-body"></div><div class="modal-footer"><button type="button" class="btn btn-secondary" id="modalCancel">Cancel</button><button type="submit" class="btn btn-primary" id="modalSubmit">Save record</button></div></form>
+    </section>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="preview-backdrop hidden" id="previewBackdrop"><section class="preview-modal"><div class="preview-toolbar"><strong>Quotation preview</strong><div class="preview-toolbar-actions"><button class="btn btn-secondary btn-small" id="shareSnapshotBtn">WhatsApp snapshot</button><button class="btn btn-secondary btn-small" id="sharePdfBtn">PDF to WhatsApp</button><button class="btn btn-secondary btn-small" id="printPreviewBtn">Print</button><button class="icon-button" id="closePreviewBtn" aria-label="Close preview">×</button></div></div><div id="previewPaper" class="preview-paper"></div></section></div>
+  
+  <script>
+    window.MR_QUOTATION_ASSETS = {
+        logo: "{% static 'assets/mr-it-infra-logo.png' %}"
+    };
+</script>
+  <script src="{% static 'js/config.js' %}"></script>
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
